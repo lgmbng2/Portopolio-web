@@ -13,7 +13,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100dvh] items-center overflow-hidden bg-canvas px-4 pb-14 pt-24 sm:px-5 md:px-8 md:pb-20 lg:pt-16"
+      className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-canvas px-4 pb-14 pt-24 sm:px-5 md:px-8 md:pb-20 lg:pt-16"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <motion.div

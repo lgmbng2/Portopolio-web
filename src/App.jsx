@@ -8,12 +8,12 @@ import SkillKeyboard from './components/SkillKeyboard';
 import Projects from './components/Projects';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
+import Stats from './components/Stats';
 import Footer from './components/Footer';
 import { useHashRoute } from './routes';
 import { LangProvider, useLang } from './lang';
 import { profile } from './data/profile';
 
-const AiMascotAssistant = lazy(() => import('./components/AiMascotAssistant'));
 
 const SPLASH_KEY = 'porto-splash-seen';
 const SPLASH_MS = 1400;
@@ -24,6 +24,7 @@ const pages = {
   skills: SkillKeyboard,
   projects: Projects,
   achievements: Achievements,
+  stats: Stats,
   contact: Contact,
 };
 
@@ -90,7 +91,6 @@ function Shell() {
         <Footer />
         {mascotReady ? (
           <Suspense fallback={null}>
-            <AiMascotAssistant />
           </Suspense>
         ) : null}
       </div>

@@ -49,7 +49,7 @@ export default function Achievements() {
   };
 
   return (
-    <section id="achievements" className="px-4 py-16 sm:px-5 md:px-8 md:py-24">
+    <section id="achievements" className="px-4 py-10 sm:px-5 md:px-8 md:py-12">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           title="Sertifikat dan pencapaian."

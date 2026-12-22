@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FiChevronLeft, FiChevronRight, FiSmile, FiStar, FiX } from 'react-icons/fi';
+import { FiArrowUpRight, FiChevronLeft, FiChevronRight, FiSmile, FiStar, FiX } from 'react-icons/fi';
 import { FaFire, FaHeart, FaRegLaughBeam } from 'react-icons/fa';
 import SectionHeader from './SectionHeader';
 import ImageFallback from './ImageFallback';
@@ -23,6 +23,44 @@ const reactionMap = [
   { key: 'wow', icon: FaRegLaughBeam, label: 'Wow', color: 'text-neutral-500' },
 ];
 
+// Iframe dirender pada lebar desktop penuh (1440px) lalu di-scale agar muat kotak kartu,
+// jadi isi web tidak ikut layout responsif mobile.
+const PREVIEW_W = 1440;
+const PREVIEW_H = 900;
+
+function LivePreview({ project, className = '', showFade = true, interactive = false }) {
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const fit = () => {
+      const w = el.clientWidth || 1;
+      el.style.setProperty('--preview-scale', (w / PREVIEW_W).toFixed(4));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={boxRef} className={`relative overflow-hidden ${className}`}>
+      <iframe
+        src={project.embedUrl || project.liveUrl}
+        title={`${project.title} — live`}
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin allow-forms"
+        className={`${interactive ? '' : 'pointer-events-none '}absolute left-0 top-0 max-w-none border-0 origin-top-left`}
+        style={{ width: PREVIEW_W, height: PREVIEW_H, transform: 'scale(var(--preview-scale, 0.5625))' }}
+      />
+      {showFade ? (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/60 to-transparent" />
+      ) : null}
+    </div>
+  );
+}
+
 export default function Projects() {
   const [reactions, setReactions] = useState(() =>
     Object.fromEntries(projects.map((project) => [project.title, {}])),
@@ -33,6 +71,7 @@ export default function Projects() {
 
   const galleryImages = useMemo(() => {
     if (!selectedProject) return [];
+    if (selectedProject.liveUrl) return [];
     return selectedProject.images?.length ? selectedProject.images : [selectedProject.image];
   }, [selectedProject]);
 
@@ -80,13 +119,13 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="px-4 py-16 sm:px-5 md:px-8 md:py-24">
+    <section id="projects" className="px-4 py-10 sm:px-5 md:px-8 md:py-12">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           title="Project yang pernah saya kembangkan."
           description="Kumpulan proyek yang mencerminkan pengalaman saya dalam membangun aplikasi, mengembangkan sistem, dan menerapkan berbagai teknologi modern."
         />
-        <div className="grid items-stretch gap-6 lg:grid-cols-3">
+        <div className="grid items-stretch gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <MotionSpotlightCard
               as="article"
@@ -105,21 +144,24 @@ export default function Projects() {
             >
               <motion.div layoutId={`project-image-${project.title}`} transition={smoothSpring}>
                 <div className="relative">
-                  <div className="aspect-[16/10] w-full overflow-hidden">
-                    <ImageFallback
-                      src={project.image}
-                      alt=""
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
+                  <div className="relative aspect-video w-full overflow-hidden bg-white">
+                    {project.liveUrl ? (
+                      <LivePreview project={project} className="h-full w-full" />
+                    ) : (
+                      <ImageFallback
+                        src={project.image}
+                        alt=""
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
                   </div>
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/60 to-transparent" />
                 </div>
               </motion.div>
               <div className="flex flex-col p-5 sm:p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
                   {project.tags[0]}
                 </p>
-                <h3 className="mt-2 text-lg font-black leading-tight text-neutral-900 sm:text-xl">
+                <h3 className="mt-2 text-base font-semibold leading-tight text-neutral-900 sm:text-lg">
                   {project.title}
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-neutral-500">{project.summary}</p>
@@ -244,6 +286,25 @@ export default function Projects() {
                   transition={smoothSpring}
                 >
                   <div className="relative min-w-0 p-3 sm:p-4 md:p-5">
+                    {selectedProject.liveUrl ? (
+                      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+                        <LivePreview
+                          project={selectedProject}
+                          className="h-full w-full"
+                          showFade={false}
+                          interactive
+                        />
+                        <a
+                          href={selectedProject.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-4 py-2 text-sm font-semibold text-white shadow-soft transition hover:bg-neutral-700"
+                        >
+                          Buka aplikasi
+                          <FiArrowUpRight />
+                        </a>
+                      </div>
+                    ) : (
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={galleryImages[activeImage]}
@@ -277,8 +338,10 @@ export default function Projects() {
                         ) : null}
                       </motion.div>
                     </AnimatePresence>
+                    )}
                   </div>
 
+                  {selectedProject.liveUrl ? null : (
                   <div className="flex max-w-full gap-3 overflow-x-auto border-t border-neutral-200 bg-canvas p-3 sm:p-4 lg:mr-6">
                     {galleryImages.map((image, imageIndex) => (
                       <button
@@ -294,6 +357,7 @@ export default function Projects() {
                       </button>
                     ))}
                   </div>
+                  )}
                 </motion.div>
 
                 <div className="flex min-w-0 flex-col bg-panel p-5 pt-6 sm:p-6 md:p-8 lg:pt-20">
@@ -304,7 +368,7 @@ export default function Projects() {
                       </span>
                     ))}
                   </div>
-                  <h3 className="mt-5 break-words text-2xl font-black text-neutral-900 sm:text-3xl">{selectedProject.title}</h3>
+                  <h3 className="mt-4 break-words text-xl font-semibold text-neutral-900 sm:text-2xl">{selectedProject.title}</h3>
                   <p className="mt-4 break-words leading-8 text-neutral-500">{selectedProject.description}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {selectedProject.skills.map((skill) => (
@@ -314,7 +378,7 @@ export default function Projects() {
                     ))}
                   </div>
                   <p className="mt-auto pt-8 text-sm text-neutral-500">
-                    {activeImage + 1} / {galleryImages.length} gambar
+                    {selectedProject.liveUrl ? selectedProject.liveUrl : `${activeImage + 1} / ${galleryImages.length} gambar`}
                   </p>
                 </div>
               </div>

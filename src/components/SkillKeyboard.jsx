@@ -2,6 +2,8 @@ import { Suspense, lazy, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import SectionHeader from './SectionHeader';
 import { skills } from '../data/skills';
+import SkillBadges from './SkillBadges';
+import { useLang } from '../lang';
 
 const SkillKeyboardScene = lazy(() => import('./SkillKeyboardScene'));
 
@@ -21,19 +23,38 @@ function KeyboardFallback() {
 }
 
 export default function SkillKeyboard() {
+  const { t } = useLang();
   const [activeSkill, setActiveSkill] = useState(skills[0]);
+  const [view, setView] = useState('list'); // 'list' = badge, 'fun' = keyboard 3D
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { amount: 0.3, margin: '-8% 0px -10% 0px' });
   const shouldMountScene = useInView(sectionRef, { margin: '600px 0px 600px 0px' });
+
+  const openFun = () => {
+    setActiveSkill(skills[0]);
+    setView('fun');
+  };
 
   return (
     <section ref={sectionRef} id="skills" className="px-4 py-16 sm:px-5 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
-          eyebrow="Keahlian"
-          title="Stack teknologi yang saya pakai."
-          description="Klik tombolnya untuk melihat penjelasan tiap teknologi."
+          eyebrow={t.skills.eyebrow}
+          title={t.skills.title}
+          description={view === 'fun' ? t.skills.description : t.skills.descriptionList}
         />
+
+        {view === 'fun' && (
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={() => setView('list')}
+              className="rounded-full border border-neutral-200 px-4 py-1.5 text-xs font-semibold text-neutral-600 transition hover:border-neutral-400"
+            >
+              {t.skills.backToList}
+            </button>
+          </div>
+        )}
 
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_320px]">
           <motion.div
@@ -42,7 +63,9 @@ export default function SkillKeyboard() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            {shouldMountScene ? (
+            {view === 'list' ? (
+              <SkillBadges activeSkill={activeSkill} onActivate={setActiveSkill} onExplore={openFun} />
+            ) : shouldMountScene ? (
               <Suspense fallback={<KeyboardFallback />}>
                 <SkillKeyboardScene skills={skills} onActivate={setActiveSkill} visible={isInView} />
               </Suspense>

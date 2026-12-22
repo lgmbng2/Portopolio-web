@@ -7,8 +7,8 @@ import {
   BiLogoTypescript,
 } from 'react-icons/bi';
 import { FaJava } from 'react-icons/fa';
-import { FiDatabase, FiGitBranch } from 'react-icons/fi';
-import { SiCodeigniter, SiFigma, SiFirebase, SiGithub, SiGo, SiKotlin, SiLaravel, SiLinux, SiXampp } from 'react-icons/si';
+import { FiClock, FiDatabase, FiGitBranch, FiServer } from 'react-icons/fi';
+import { SiCodeigniter, SiFigma, SiFirebase, SiGithub, SiGo, SiKotlin, SiLaravel, SiLeaflet, SiLinux, SiMysql, SiPhp, SiXampp } from 'react-icons/si';
 import {
   siCodeigniter,
   siCss,
@@ -21,9 +21,13 @@ import {
   siJavascript,
   siKotlin,
   siLaravel,
+  siLeaflet,
   siLinux,
+  siMysql,
   siOpenjdk,
+  siPhp,
   siReact,
+  siRocket,
   siTailwindcss,
   siTypescript,
   siXampp,
@@ -32,6 +36,8 @@ import {
 export const skills = [
   {
     name: 'HTML',
+    category: 'frontend',
+    primary: true,
     shortName: 'HTML',
     icon: BiLogoHtml5,
     logo: siHtml5,
@@ -40,6 +46,8 @@ export const skills = [
   },
   {
     name: 'CSS',
+    category: 'frontend',
+    primary: true,
     shortName: 'CSS',
     icon: BiLogoCss3,
     logo: siCss,
@@ -48,6 +56,8 @@ export const skills = [
   },
   {
     name: 'JavaScript',
+    category: 'frontend',
+    primary: true,
     shortName: 'JS',
     icon: BiLogoJavascript,
     logo: siJavascript,
@@ -56,6 +66,7 @@ export const skills = [
   },
   {
     name: 'TypeScript',
+    category: 'frontend',
     shortName: 'TS',
     icon: BiLogoTypescript,
     logo: siTypescript,
@@ -64,6 +75,7 @@ export const skills = [
   },
   {
     name: 'Github',
+    category: 'tools',
     shortName: 'GH',
     icon: SiGithub,
     logo: siGithub,
@@ -72,6 +84,8 @@ export const skills = [
   },
   {
     name: 'Golang',
+    category: 'backend',
+    primary: true,
     shortName: 'Go',
     icon: SiGo,
     logo: siGo,
@@ -80,6 +94,8 @@ export const skills = [
   },
   {
     name: 'React',
+    category: 'frontend',
+    primary: true,
     shortName: 'React',
     icon: BiLogoReact,
     logo: siReact,
@@ -88,6 +104,7 @@ export const skills = [
   },
   {
     name: 'CI4',
+    category: 'backend',
     shortName: 'CI4',
     icon: SiCodeigniter,
     logo: siCodeigniter,
@@ -96,6 +113,8 @@ export const skills = [
   },
   {
     name: 'Laravel',
+    category: 'backend',
+    primary: true,
     shortName: 'Laravel',
     icon: SiLaravel,
     logo: siLaravel,
@@ -104,6 +123,7 @@ export const skills = [
   },
   {
     name: 'Kotlin',
+    category: 'frontend',
     shortName: 'Kotlin',
     icon: SiKotlin,
     logo: siKotlin,
@@ -112,6 +132,7 @@ export const skills = [
   },
   {
     name: 'Java',
+    category: 'backend',
     shortName: 'Java',
     icon: FaJava,
     logo: siOpenjdk,
@@ -120,6 +141,7 @@ export const skills = [
   },
   {
     name: 'Integrasi',
+    category: 'backend',
     shortName: 'API',
     icon: FiGitBranch,
     logo: null,
@@ -128,6 +150,7 @@ export const skills = [
   },
   {
     name: 'Xampp',
+    category: 'tools',
     shortName: 'Xampp',
     icon: SiXampp,
     logo: siXampp,
@@ -136,6 +159,7 @@ export const skills = [
   },
   {
     name: 'Firebase',
+    category: 'database',
     shortName: 'Firebase',
     icon: SiFirebase,
     logo: siFirebase,
@@ -144,6 +168,7 @@ export const skills = [
   },
   {
     name: 'Figma',
+    category: 'tools',
     shortName: 'Figma',
     icon: SiFigma,
     logo: siFigma,
@@ -152,6 +177,7 @@ export const skills = [
   },
   {
     name: 'Data Mining',
+    category: 'database',
     shortName: 'Data',
     icon: FiDatabase,
     logo: siDatabricks,
@@ -160,6 +186,7 @@ export const skills = [
   },
   {
     name: 'Tailwind',
+    category: 'frontend',
     shortName: 'TW',
     icon: BiLogoTailwindCss,
     logo: siTailwindcss,
@@ -168,10 +195,57 @@ export const skills = [
   },
   {
     name: 'Linux',
+    category: 'tools',
     shortName: 'Linux',
     icon: SiLinux,
     logo: siLinux,
     color: '#3b4658',
     description: 'Menggunakan command line, environment server, dan dasar deployment aplikasi.',
+  },
+  {
+    name: 'PHP',
+    category: 'backend',
+    primary: true,
+    shortName: 'PHP',
+    icon: SiPhp,
+    logo: siPhp,
+    color: '#6b7cb4',
+    description: 'Mengembangkan aplikasi web server-side dan sistem informasi berbasis PHP.',
+  },
+  {
+    name: 'Leaflet',
+    category: 'frontend',
+    shortName: 'Leaflet',
+    icon: SiLeaflet,
+    logo: siLeaflet,
+    color: '#3e8e4e',
+    description: 'Membangun peta interaktif dan visualisasi lokasi berbasis web.',
+  },
+  {
+    name: 'Deploy Server',
+    category: 'tools',
+    shortName: 'DEPLOY',
+    icon: FiServer,
+    logo: siRocket,
+    color: '#4a5568',
+    description: 'Konfigurasi dan deploy aplikasi ke VPS: Nginx/Apache, SSL, domain, dan environment produksi.',
+  },
+  {
+    name: 'MySQL',
+    category: 'database',
+    shortName: 'MySQL',
+    icon: SiMysql,
+    logo: siMysql,
+    color: '#00758f',
+    description: 'Merancang struktur database, query, relasi tabel, dan optimasi performa untuk aplikasi web.',
+  },
+  {
+    name: 'Cron Job',
+    category: 'tools',
+    shortName: 'CRON',
+    icon: FiClock,
+    logo: null,
+    color: '#7a6a9e',
+    description: 'Menjadwalkan tugas otomatis di server: sinkronisasi data, notifikasi, dan maintenance berkala.',
   },
 ];

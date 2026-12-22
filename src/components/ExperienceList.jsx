@@ -23,7 +23,7 @@ export function ExperienceList() {
               <ImageFallback
                 src={experience.logo}
                 alt={experience.company}
-                className="h-12 w-12 shrink-0 rounded-xl object-cover"
+                className="h-12 w-12 shrink-0 rounded-xl bg-white object-contain p-1"
               >
                 <div className="grid h-full w-full place-items-center rounded-xl bg-neutral-100 text-sm font-black text-neutral-500">
                   {experience.company.slice(0, 2).toUpperCase()}

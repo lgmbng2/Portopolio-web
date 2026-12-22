@@ -1,5 +1,34 @@
 export const experiences = [
   {
+    title: 'IT Support ARFF BDJ',
+    company: 'Angkasa Pura Indonesia',
+    logo: '/logos/injourney.png',
+    period: '2026 - Sekarang',
+    description:
+      'IT Support ARFF BDJ Bandar Udara Internasional Syamsudin Noor. Menjadi IT Support dan Web Developer untuk ARFF Angkasa Pura Indonesia. Membuat dan mengembangkan aplikasi yang mendukung proses operasional maupun internal ARFF Angkasa Pura Indonesia.',
+    points: [
+      'IT Support dan Web Developer untuk ARFF Angkasa Pura Indonesia.',
+      'Membuat dan mengembangkan aplikasi yang mendukung proses operasional maupun internal ARFF.',
+    ],
+    docs: [
+      {
+        title: 'Angkasa Pura Indonesia',
+        image: '/docs/arff1.jpeg',
+        info: 'Dokumentasi bersama tim di Kantor Administrasi Angkasa Pura.',
+      },
+      {
+        title: 'Dokumentasi ARFF BDJ',
+        image: '/docs/arff2.jpeg',
+        info: 'Dokumentasi kegiatan di ARFF BDJ.',
+      },
+      {
+        title: 'Dokumentasi ARFF BDJ',
+        image: '/docs/arff3.jpeg',
+        info: 'Dokumentasi kegiatan di ARFF BDJ.',
+      },
+    ],
+  },
+  {
     title: 'Smart Campus Politala Developer',
     company: 'Politeknik Negeri Tanah Laut',
     logo: '/logos/logo-politeknik.png',

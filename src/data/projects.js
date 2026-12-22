@@ -1,8 +1,52 @@
 export const projects = [
   {
+    title: 'SIPENA',
+    liveUrl: 'https://sipena.arffsnia.com/login',
+    embedUrl: '/live/sipena/login',
+    embeddable: true,
+    summary: 'Mengelola absensi dan penilaian personil dengan classroom.',
+    description:
+      'SIPENA: mengelola absensi dan penilaian personil dengan classroom.',
+    tags: ['Absensi', 'Penilaian Personil'],
+    skills: ['PHP', 'CSS'],
+  },
+  {
+    title: 'arffsnia',
+    liveUrl: 'https://arffsnia.com/',
+    embedUrl: '/live/arff/',
+    embeddable: true,
+    summary: 'Airport Rescue and Fire Fighting Bandar Udara Internasional Syamsudin Noor.',
+    description:
+      'Airport Rescue and Fire Fighting Bandar Udara Internasional Syamsudin Noor.',
+    tags: ['Company Profile', 'Website'],
+    skills: ['React'],
+  },
+  {
+    title: 'SIMAP',
+    liveUrl: 'https://simap.arffsnia.com/auth/login',
+    embedUrl: '/live/simap/auth/login',
+    embeddable: true,
+    summary: 'Sistem informasi manajemen aset pemadam, pengecekan APAR dan hidran, zonasi, serta penugasan.',
+    description:
+      'Sistem Informasi Manajemen: pengelolaan aset pemadam, pengecekan APAR dan hidran, zonasi maps, serta penugasan petugas.',
+    tags: ['Aset Pemadam', 'Zonasi Maps', 'Penugasan'],
+    skills: ['PHP', 'Leaflet'],
+  },
+  {
+    title: 'SIGMA',
+    liveUrl: 'https://sigma.arffsnia.com/login',
+    embedUrl: '/live/sigma/login',
+    embeddable: true,
+    summary: 'Sistem informasi pergudangan untuk pengelolaan stok dan inventaris gudang.',
+    description:
+      'SIGMA: sistem informasi pergudangan untuk pengelolaan barang masuk-keluar, stok, dan inventaris gudang.',
+    tags: ['Pergudangan', 'Sistem Informasi'],
+    skills: ['PHP'],
+  },
+  {
     title: 'Smart Persuratan',
-    image: '/projects/persuratan.png',
-    images: ['/projects/persuratan.png', '/projects/persuratan-2.png'],
+    liveUrl: 'https://smart.politala.ac.id/login',
+    embeddable: true,
     summary: 'Layanan persuratan elektronik: pengajuan, review, dan approval surat digital.',
     description:
       'Sistem layanan persuratan elektronik yang mempermudah proses pengajuan, pembuatan surat, review, dan approval surat secara digital. Sistem terintegrasi dengan WhatsApp sebagai notifikasi dan Google Calendar sebagai manajemen agenda',
@@ -11,11 +55,11 @@ export const projects = [
   },
   {
     title: 'Smart Psikologi',
-    image: '/projects/psikologi-2.png',
-    images: ['/projects/psikologi-2.png', '/projects/psikologi.png'],
+    liveUrl: 'https://smart.politala.ac.id/login',
+    embeddable: true,
     summary: 'Layanan psikologi: pendaftaran, penjadwalan, dan arsip sesi terapi.',
     description:
-      'Sistem layanan psikologi yang mempermudah proses pendaftaran, penjadwalan, serta pencatatan sesi terapi, hingga hasil dan arsip pasien.',
+      'Modul layanan psikologi dari aplikasi Smart (satu aplikasi besar, dua modul) yang mempermudah proses pendaftaran, penjadwalan, serta pencatatan sesi terapi, hingga hasil dan arsip pasien.',
     tags: ['Digitalisasi', 'Productivity', 'Healthcare'],
     skills: ['GO', 'React', 'RBAC'],
   },

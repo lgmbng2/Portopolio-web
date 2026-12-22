@@ -12,12 +12,16 @@ export const profile = {
       url: 'https://instagram.com/lgmbng',
     },
     github: {
-      username: 'lgmbng2',
-      url: 'https://github.com/lgmbng2',
+      username: 'lgmbng',
+      url: 'https://github.com/lgmbng',
+    },
+    linkedin: {
+      username: 'muhammadaditya13',
+      url: 'https://www.linkedin.com/in/muhammadaditya13',
     },
   },
   stats: [
-    { label: 'Proyek selesai', value: '4' },
+    { label: 'Proyek selesai', value: '8' },
     { label: 'Lulus D3', value: '2026' },
   ],
 };

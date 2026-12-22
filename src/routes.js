@@ -6,6 +6,7 @@ export const navItems = [
   { id: 'skills', label: 'Keahlian' },
   { id: 'projects', label: 'Proyek' },
   { id: 'achievements', label: 'Sertifikat' },
+  { id: 'stats', label: 'Statistik' },
   { id: 'contact', label: 'Kontak' },
 ];
 
